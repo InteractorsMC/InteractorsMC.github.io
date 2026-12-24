@@ -78,13 +78,9 @@ function sidebarInteractiveMCDeveloper(): DefaultTheme.SidebarItem[] {
             text: 'InteractiveMC: Developers',
             items: [
                 { text: 'Developer guides', link: '/interactivemc/developer/' },
-                {
-                    text: 'Introduction', collapsed: false, items: [
-                        { text: 'Template', link: '/interactivemc/developer/intro/template' },
-                        { text: 'Add a dependency', link: '/interactivemc/developer/intro/depend' },
-                        { text: 'Create a physical body', link: '/interactivemc/developer/intro/creatingbody' },
-                    ]
-                }
+                { text: 'Template', link: '/interactivemc/developer/intro/template' },
+                { text: 'What InteractiveMC provides', link: '/interactivemc/developer/provides' },
+                { text: 'Supporting InteractiveMC', link: '/interactivemc/developer/support' },
             ]
         }
     ]
@@ -107,6 +103,31 @@ function sidebarInteractivityDeveloper(): DefaultTheme.SidebarItem[] {
             text: 'Interactivity: Developers',
             items: [
                 { text: 'Developer guides', link: '/interactivity/developer/' },
+                { text: 'Setup', link: '/interactivity/developer/setup' },
+                { text: 'Physics worlds', link: '/interactivity/developer/physics-worlds' },
+            ]
+        },
+        {
+            text: 'Bodies',
+            items: [
+                { text: 'Bodies and body manager', link: '/interactivity/developer/bodies' },
+                { text: 'Custom body tutorial', link: '/interactivity/developer/custom-body' },
+                { text: 'Rendering', link: '/interactivity/developer/rendering' },
+            ]
+        },
+        {
+            text: 'Physics',
+            items: [
+                { text: 'JoltBridge tutorial', link: '/interactivity/developer/jolt-bridge' },
+                { text: 'Constraints tutorial', link: '/interactivity/developer/constraints' },
+            ]
+        },
+        {
+            text: 'Systems',
+            items: [
+                { text: 'Events', link: '/interactivity/developer/events' },
+                { text: 'Networking', link: '/interactivity/developer/networking' },
+                { text: 'Conversions', link: '/interactivity/developer/conversions' },
             ]
         }
     ]
