@@ -6,33 +6,17 @@ Start with the [custom body tutorial](/interactivity/developer/custom-body), the
 
 ## Add the dependency
 
-InteractiveMC needs Interactivity and [Visor](https://modrinth.com/mod/visor). The current version is not published yet, so build it from source and publish it to your local Maven:
-
-```sh
-git clone https://github.com/InteractorsMC/InteractiveMC
-cd InteractiveMC
-./gradlew publishToMavenLocal
-```
-
-Then, together with the [Interactivity setup](/interactivity/developer/setup):
+InteractiveMC needs Interactivity and [Visor](https://modrinth.com/mod/visor). It is published to the same Maven as Interactivity, so after the [Interactivity setup](/interactivity/developer/setup) you only need one more dependency:
 
 ::: code-group
 
 ```kotlin [Fabric]
-repositories {
-    mavenLocal()
-}
-
 dependencies {
     modImplementation("org.clwn.interactivemc:interactivemc-fabric-1.21.1:0.1.0")
 }
 ```
 
 ```kotlin [NeoForge]
-repositories {
-    mavenLocal()
-}
-
 dependencies {
     implementation("org.clwn.interactivemc:interactivemc-neoforge-1.21.1:0.1.0")
 }

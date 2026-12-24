@@ -8,17 +8,20 @@ PhysicsWorld world = InteractivityAPI.getInstance().getPhysicsPipeline().getPhys
 
 It can be `null`, for example if the level is not loaded.
 
-## Server, client and integrated
+## Sides
 
 | World | Where | Simulates | Interface |
 | --- | --- | --- | --- |
 | Server | Dedicated server | Yes | `ServerPhysicsWorld` |
-| Client | Player connected to a server | No | `EstimatedClientPhysicsWorld` |
+| Client, estimated | Player connected to a server | No | `EstimatedClientPhysicsWorld` |
+| Client, simulated | Client-side prediction (coming) | Yes | `SimulatedClientPhysicsWorld` |
 | Integrated | Singleplayer and LAN host | Yes | `IntegratedPhysicsWorld` |
 
 **Server world** is the authority. It simulates bodies, saves them and sends them to players. Only here you can spawn and remove bodies or create constraints.
 
-**Client world** does not simulate anything. It mirrors the bodies the server sends as kinematic Jolt bodies, so you can still run ray casts and other queries against them. Its bodies are separate Java objects: they only know the fields you [sync](./bodies#persistent-and-synced-data).
+**Estimated client world** does not simulate anything itself. It mirrors the bodies the server sends as kinematic Jolt bodies, so you can still run ray casts and other queries against them. Its bodies are separate Java objects: they only know the fields you [sync](./bodies#persistent-and-synced-data).
+
+**Simulated client world** will run a simulation on the client for client-side prediction, so your own actions do not have to wait for the server. It is not implemented yet: for now, clients connected to a server always get an estimated world.
 
 **Integrated world** is one world that is both at once: it is a `ServerPhysicsWorld` and a `ClientPhysicsWorld`, and the host renders it directly without packets. Players who join over LAN get a normal client world.
 
@@ -33,15 +36,12 @@ if (world instanceof ServerPhysicsWorld serverWorld) {
 :::
 
 The integrated world can be turned off with the `integratedPhysicsWorld` config option. Then singleplayer works like a server and a client that are connected.
-
-Client-side prediction (`SimulatedClientPhysicsWorld`) is not implemented yet.
-
 ## Jolt bridge
 
 The Jolt bridge is the way to reach Jolt itself. There are two versions:
 
 - `ConstJoltBridge` is read-only: queries (ray casts, shape casts) and reading bodies. **Every** world has it.
-- `JoltBridge` extends it and can also change things. Only **simulated** worlds (server and integrated) have it.
+- `JoltBridge` extends it and can also change things. Only **simulated** worlds have it.
 
 ```java
 ConstJoltBridge readOnly = world.getJoltBridge();
@@ -51,7 +51,7 @@ if (world instanceof SimulatedPhysicsWorld simulated) {
 }
 ```
 
-The split exists because changing a body in a client world makes no sense: the next server update would overwrite it.
+The split exists because changing a body in an estimated world makes no sense: the next server update would overwrite it.
 
 See the [JoltBridge tutorial](./jolt-bridge) for usage.
 
@@ -59,8 +59,8 @@ See the [JoltBridge tutorial](./jolt-bridge) for usage.
 
 | What | Thread |
 | --- | --- |
-| Simulated world (server, integrated) | Its own physics thread, one per dimension, 90 ticks per second by default |
-| Client world | Minecraft client thread |
+| Server and integrated worlds | Its own physics thread, one per dimension, 90 ticks per second by default |
+| Estimated client world | Minecraft client thread |
 | Rendering | Minecraft render thread |
 
 The physics thread is **not** the Minecraft server thread. A physics world is an `Executor`, so use it to move code to the thread that owns the world:

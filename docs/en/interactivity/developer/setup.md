@@ -26,14 +26,14 @@ repositories {
 
 ```kotlin [Fabric]
 dependencies {
-    modImplementation("org.clwn.interactivity:interactivity-1.21.1-fabric:0.2.1")
+    modImplementation("org.clwn.interactivity:interactivity-1.21.1-fabric:0.2.2")
     compileOnly("interactorsmc:jolt-jni:6.1.2-SNAPSHOT-26f3d28@jar")
 }
 ```
 
 ```kotlin [NeoForge]
 dependencies {
-    implementation("org.clwn.interactivity:interactivity-1.21.1-neoforge:0.2.1")
+    implementation("org.clwn.interactivity:interactivity-1.21.1-neoforge:0.2.2")
     compileOnly("interactorsmc:jolt-jni:6.1.2-SNAPSHOT-26f3d28@jar")
 }
 ```

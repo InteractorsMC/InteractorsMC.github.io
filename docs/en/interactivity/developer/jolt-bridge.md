@@ -38,7 +38,7 @@ To do something every physics step, listen to `PhysicsTickEvent.PreTick` (see [E
 
 ## Ray cast
 
-Queries work on every world, including client worlds.
+Queries work on every world, including estimated client worlds.
 
 ```java
 world.execute(() -> {

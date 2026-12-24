@@ -48,7 +48,7 @@ Spawning and removing are **queued** and happen on the physics thread. `spawnBod
 
 `RemovalReason.DISCARD` deletes the body for good. `UNLOAD` is used when chunks unload.
 
-On client worlds, spawning and removing throws an exception.
+On estimated client worlds, spawning and removing throws an exception.
 
 ## Reading the state
 
