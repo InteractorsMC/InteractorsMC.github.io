@@ -6,7 +6,7 @@ Start with the [custom body tutorial](/interactivity/developer/custom-body), the
 
 ## Add the dependency
 
-InteractiveMC needs Interactivity and [Visor](https://modrinth.com/mod/visor). It is published to the same Maven as Interactivity, so after the [Interactivity setup](/interactivity/developer/setup) you only need one more dependency:
+InteractiveMC needs Interactivity. It is published to the same Maven as Interactivity, so after the [Interactivity setup](/interactivity/developer/setup) you only need one more dependency:
 
 ::: code-group
 
