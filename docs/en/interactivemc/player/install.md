@@ -6,6 +6,6 @@ If you use a modpack launcher (Modrinth App, Prism Launcher, CurseForge, and oth
 
 ## Manual installation {#manual}
 
-1. Download the [InteractiveMC](https://modrinth.com/project/interactivemc) jar file and its only dependency, [Interactivity](https://modrinth.com/organization/interactors), for the game version and loader you need.
+1. Download the [InteractiveMC](https://modrinth.com/project/interactivemc) and [Interactivity](https://modrinth.com/organization/interactors) jar files for the game version and loader you need.
 
 2. Move the downloaded files to the `mods` folder at `%appdata%/.minecraft/mods` (if you did not change the installation path manually).
