@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitepress'
-import { search as ruSearch } from "./ru";
 
 // https://vitepress.dev/reference/site-config
 export const shared = defineConfig({
@@ -17,16 +16,12 @@ export const shared = defineConfig({
 
   themeConfig: {
     socialLinks: [
-      { icon: 'modrinth', link: 'https://modrinth.com/mod/InteractiveMC' },
+      { icon: 'modrinth', link: 'https://modrinth.com/organization/interactors' },
       { icon: 'github', link: 'https://github.com/InteractorsMC' }
     ],
 
     search: {
-      provider: 'local',
-      options: {
-        locales: { ...ruSearch }
-      }
-    }
+      provider: 'local'    }
   },
 
   sitemap: {

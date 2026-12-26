@@ -66,7 +66,6 @@ function sidebarInteractiveMCPlayer(): DefaultTheme.SidebarItem[] {
             items: [
                 { text: 'Player guides', link: '/interactivemc/player/' },
                 { text: 'Installation', link: '/interactivemc/player/install' },
-                { text: 'Configuration', link: '/interactivemc/player/config' },
             ]
         }
     ]
@@ -78,7 +77,6 @@ function sidebarInteractiveMCDeveloper(): DefaultTheme.SidebarItem[] {
             text: 'InteractiveMC: Developers',
             items: [
                 { text: 'Developer guides', link: '/interactivemc/developer/' },
-                { text: 'Template', link: '/interactivemc/developer/intro/template' },
                 { text: 'What InteractiveMC provides', link: '/interactivemc/developer/provides' },
                 { text: 'Supporting InteractiveMC', link: '/interactivemc/developer/support' },
             ]
@@ -92,6 +90,7 @@ function sidebarInteractivityPlayer(): DefaultTheme.SidebarItem[] {
             text: 'Interactivity: Players',
             items: [
                 { text: 'Player guides', link: '/interactivity/player/' },
+                { text: 'Installation', link: '/interactivity/player/install' },
             ]
         }
     ]
