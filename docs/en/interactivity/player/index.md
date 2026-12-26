@@ -2,4 +2,4 @@
 
 Welcome to the player documentation for **Interactivity**.
 
-Use the sidebar to navigate the guides.
+Use the sidebar to navigate the guides. Advanced guides coming later.

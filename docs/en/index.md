@@ -12,7 +12,7 @@ hero:
 features:
   - title: "InteractiveMC: Players"
     icon: 📚
-    details: Instructions for installing and configuring InteractiveMC.
+    details: Instructions for installing InteractiveMC.
     link: /interactivemc/player/
     linkText: Player wiki
   - title: "InteractiveMC: Developers"
@@ -22,7 +22,7 @@ features:
     linkText: Developer wiki
   - title: "Interactivity: Players"
     icon: 🎮
-    details: Player guides, installation, and configuration for Interactivity.
+    details: Instructions for installing Interactivity.
     link: /interactivity/player/
     linkText: Player wiki
   - title: "Interactivity: Developers"
